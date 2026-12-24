@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import '../models/models.dart';
 import 'package:splitmate_expense_tracker/screens/services/group_service.dart';

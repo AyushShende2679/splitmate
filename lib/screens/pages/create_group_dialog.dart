@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../services/group_service.dart';
 import 'package:splitmate_expense_tracker/theme/app_theme.dart';
 
