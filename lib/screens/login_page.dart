@@ -36,7 +36,7 @@ class _LoginPageState extends State<LoginPage> {
       final user = FirebaseAuth.instance.currentUser;
       if (user != null) {
         await FirebaseFirestore.instance.collection('users').doc(user.uid).set({
-          'name': user.displayName ?? '',
+          if ((user.displayName ?? '').isNotEmpty) 'name': user.displayName,
           'email': user.email ?? _emailController.text.trim(),
           'emailLower': (_emailController.text.trim()).toLowerCase(),
           'updatedAt': FieldValue.serverTimestamp(),
@@ -136,8 +136,8 @@ class _LoginPageState extends State<LoginPage> {
         debugPrint('emailLower write complete');
       }
 
-      await syncAppDataToFirestore();
       await restoreAppDataFromFirestore();
+      await syncAppDataToFirestore();
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(

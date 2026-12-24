@@ -28,7 +28,7 @@ Future<void> syncAppDataToFirestore() async {
       : (currentUser?.email ?? '').trim();
   
   final profilePayload = {
-    'name': profileMap['name'] ?? '',
+    if ((profileMap['name'] ?? '').toString().isNotEmpty) 'name': profileMap['name'],
     'email': resolvedEmail,
     'emailLower': resolvedEmail.toLowerCase(),
     'phone': profileMap['phone'] ?? '',
