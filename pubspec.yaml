@@ -1,7 +1,7 @@
 name: splitmate_expense_tracker
 description: A smart expense tracking app with social login and advanced features.
 publish_to: "none"
-version: 1.0.0+1
+version: 3.1.0+4
 
 environment:
   sdk: ">=3.0.0 <4.0.0"
